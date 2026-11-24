@@ -55,6 +55,33 @@
     window.addEventListener('pageshow', function (e) { if (e.persisted) gsap.set(wipe, { yPercent: 100 }); });
   }
 
+  /* ---------- nav: work categories dropdown ---------- */
+  $$('.drop').forEach(function (d) {
+    var btn = d.querySelector('.drop-btn');
+    function set(open) { d.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(!d.classList.contains('open')); });
+    document.addEventListener('click', function (e) { if (!d.contains(e.target)) set(false); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); btn.focus(); } });
+    [].slice.call(d.querySelectorAll('.drop-menu a')).forEach(function (a) { a.addEventListener('click', function () { set(false); a.blur(); }); });
+  });
+
+  /* ---------- work page: the dropdown's #category shows just those cards ---------- */
+  var grid = $('#menuGrid');
+  if (grid) {
+    var showCat = function () {
+      var cat = location.hash.slice(1), known = /^(design|internships|digital-arts|passion-projects)$/.test(cat), any = false;
+      [].slice.call(grid.querySelectorAll('.card')).forEach(function (c) {
+        var on = !known || c.getAttribute('data-cat') === cat;
+        c.hidden = !on; any = any || on;
+      });
+      $('#menuEmpty').hidden = any;
+      $$('.drop-menu a').forEach(function (a) { a.setAttribute('aria-current', known && a.getAttribute('href') === 'work.html#' + cat ? 'true' : 'false'); });
+      if (G) ScrollTrigger.refresh();
+    };
+    showCat();
+    window.addEventListener('hashchange', showCat);
+  }
+
   /* ---------- nav: colour follows the section under it; hides on the way down ---------- */
   var nav = $('#nav');
   var story = $('#story');
@@ -302,7 +329,7 @@
 
   /* ---------- motion extras ---------- */
   if (G) {
-    if ($('.hero')) gsap.from('.hero .eyebrow, .hero .lede, .hero-foot', { opacity: 0, y: 24, duration: 0.9, stagger: 0.12, delay: 0.35, ease: 'power3.out' });
+    if ($('.hero')) gsap.from('.hero .eyebrow, .hero .lede, .hero .ig, .hero-foot', { opacity: 0, y: 24, duration: 0.9, stagger: 0.12, delay: 0.35, ease: 'power3.out' });
     // hero portrait: revealed top to bottom like ink filling in, after the headline lands
     var portrait = $('.hero-portrait .portrait');
     if (portrait) {

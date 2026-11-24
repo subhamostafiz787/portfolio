@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Caveat:wght@500;600&family=DM+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261101f">
+<link rel="stylesheet" href="styles.css?v=20261123b">
 </head>
 <body class="page-work">
 <div class="cursor" aria-hidden="true"><span>sip</span></div>
@@ -23,7 +23,7 @@
     <nav aria-label="Primary">
       <ul>
         <li class="hide-sm"><a href="index.html#story">Story</a></li>
-        <li><a href="work.html" aria-current="page">Work<sup>04</sup></a></li>
+        <li class="drop"><a href="work.html" aria-current="page">Work<sup>04</sup></a><button class="drop-btn" type="button" aria-expanded="false" aria-controls="workmenu" aria-label="Work categories"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"></path></svg></button><ul class="drop-menu" id="workmenu"><li><a href="work.html#design">Design</a></li><li><a href="work.html#internships">Internships</a></li><li><a href="work.html#digital-arts">Digital arts</a></li><li><a href="work.html#passion-projects">Passion projects</a></li></ul></li>
         <li class="hide-sm"><a href="#resume">Resume ↗</a></li>
         <li><a href="index.html#contact">Contact</a></li>
         <li class="mug" aria-hidden="true">
@@ -42,21 +42,21 @@
         <div><h1 class="page-title">Fresh pours.</h1></div>
       </div>
       <div class="menu" id="menuGrid">
-        <a class="card" href="porai.html" data-cursor="sip" style="--tint:#6B1E2A">
+        <a class="card" href="porai.html" data-cat="design" data-cursor="sip" style="--tint:#6B1E2A">
           <div class="cover cover-full"><img src="projects/porai/cover.png" width="3200" height="2000" alt="porAI cover: two phone screens in Bangla on a deep red background" loading="lazy"><span class="num">01</span></div>
           <div class="meta mono"><span>Product design · 2026</span><span>6 min brew</span></div>
           <h3>porAI</h3>
           <p>An AI teacher for Bangladeshi students and teachers who own smartphones but have never learned to write a prompt.</p>
           <span class="u link-arrow">Read the case study <i>→</i></span>
         </a>
-        <a class="card" href="closet-allocation.html" data-cursor="sip" style="--tint:#E8E3DA">
+        <a class="card" href="closet-allocation.html" data-cat="design" data-cursor="sip" style="--tint:#E8E3DA">
           <div class="cover cover-phones"><span class="num">02</span><img src="projects/closet-allocation/look-01.jpg" width="911" height="1720" alt="Closet Allocation Look 01 screen with a three-piece outfit" loading="lazy"><img src="projects/closet-allocation/confirmed.jpg" width="911" height="1720" alt="Closet Allocation screen with the outfit confirmed" loading="lazy"></div>
           <div class="meta mono"><span>Product design · 2026</span><span>4 min brew</span></div>
           <h3>Closet Allocation</h3>
           <p>One considered outfit each morning, chosen from your own wardrobe around the day's weather and calendar.</p>
           <span class="u link-arrow">Read the case study <i>→</i></span>
         </a>
-        <a class="card" href="notebookcrm.html" data-cursor="sip" style="--tint:#D9D3BE">
+        <a class="card" href="notebookcrm.html" data-cat="design" data-cursor="sip" style="--tint:#D9D3BE">
           <div class="cover cover-shot"><span class="num">03</span><img src="projects/notebookcrm/cover.jpg" width="913" height="540" alt="notebookCRM Overview screen: total content views chart in a dark interface with a lime accent" loading="lazy"></div>
           <div class="meta mono"><span>Product design · 2026</span><span>7 min brew</span></div>
           <h3>notebookCRM</h3>
@@ -71,6 +71,7 @@
           <span class="u link-arrow">Read the case study <i>→</i></span>
         </a>
       </div>
+      <p class="menu-empty" id="menuEmpty" hidden>Still brewing. Projects coming soon.</p>
     </div>
   </section>
 
@@ -102,6 +103,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="main.js?v=20261101f"></script>
+<script src="main.js?v=20261123b"></script>
 </body>
 </html>
