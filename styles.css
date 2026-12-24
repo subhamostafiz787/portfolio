@@ -195,6 +195,7 @@ a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;text-
   .hero-foot{margin-top:auto}
   .hero-portrait{position:absolute;right:max(var(--pad), env(safe-area-inset-right, 0px));top:calc(70px + clamp(54px,9.4vw,144px));bottom:24px;aspect-ratio:953/1000;max-width:37%;margin:0;pointer-events:none}
   .hero .eyebrow,.hero h1,.hero .lede,.hero .ig,.hero-foot{position:relative;z-index:1}
+  .hero .eyebrow{max-width:58%;line-height:1.8}
 }
 @media (max-width:900px){
   .hero-portrait{width:min(86%,380px);margin:0 0 0 auto}
