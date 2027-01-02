@@ -67,6 +67,7 @@ button{font:inherit;color:inherit}
 @keyframes ink{from{stroke-dashoffset:400}}
 .lede{margin:0;max-width:34ch;font-size:clamp(19px,1.8vw,23px);line-height:1.45;font-weight:350;text-wrap:pretty}
 .ig{margin:30px 0 0;font-size:clamp(19px,1.8vw,23px);line-height:1.45;font-weight:350}
+.ig.yt{margin-top:-20px}
 .ig-logo{width:1.25em;height:1.25em;margin:0 .2em 0 -.1em;vertical-align:-.27em;fill:none;stroke:var(--espresso);stroke-width:1.6}
 .ig-logo .dot{fill:var(--espresso);stroke:none}
 .hero-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px}
